@@ -1,0 +1,14 @@
+{
+  "name": "Unblind — real or luck?",
+  "short_name": "Unblind",
+  "description": "Find out whether a spike, a change or a winner is real or just luck.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1530",
+  "theme_color": "#0e1530",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
