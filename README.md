@@ -11,7 +11,7 @@ Sales jumped, views spiked, model v2 scored higher on a benchmark. People act on
 
 Unblind puts this protocol in a web app that needs no statistics background. Everything runs in the browser, so the data never leave the device. The interface is available in English and French (browser language by default, switch in the header).
 
-**Live demo:** _add the GitHub Pages link here_ · **Calibration:** global p-values verified on 900 null datasets ([docs/validation.md](docs/validation.md))
+**Live demo:** [ayoub-aitkaddi.github.io/unblind](https://ayoub-aitkaddi.github.io/unblind/) · **Calibration:** global p-values verified on 900 null datasets ([docs/validation.md](docs/validation.md))
 
 ![Unblind home page: a creator's "breakthrough" day turns out to be within normal noise once the look-elsewhere effect is accounted for](docs/img/home.jpg)
 
