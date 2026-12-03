@@ -40,7 +40,7 @@ export interface Window {
 
 export interface ScanResult {
   noise: NoiseModel;
-  /** Dispersion index (variance / mean of residuals) — >1.5 means counts are over-dispersed. */
+  /** Dispersion index (variance / mean of residuals); >1.5 means counts are over-dispersed. */
   dispersion: number;
   sigma: number;
   /** Lag-1 autocorrelation of the residuals ("momentum"); accounted for in the Gaussian model. */

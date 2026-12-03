@@ -58,7 +58,7 @@ export default function Home() {
   const v = result ? plainVerdict(result.zGlobal, result.pGlobal, result.zLocal) : null;
 
   const doors: [keyof typeof doorIcons, string, string][] = [
-    ["spike", T("A spike in my numbers", "Un pic dans mes chiffres"), T("Sales, views, sign-ups, errors, bills — any numbers over time.", "Ventes, vues, inscriptions, erreurs, factures : tout chiffre qui évolue dans le temps.")],
+    ["spike", T("A spike in my numbers", "Un pic dans mes chiffres"), T("Sales, views, sign-ups, errors, bills: any numbers over time.", "Ventes, vues, inscriptions, erreurs, factures : tout chiffre qui évolue dans le temps.")],
     ["change", T("Did it really change?", "Ça a vraiment changé ?"), T("Before and after a new habit, price, photo, plan or treatment.", "Avant et après une nouvelle habitude, un prix, une photo, un programme.")],
     ["compare", T("Is B better than A?", "B est-il meilleur que A ?"), T("A/B tests, two AI models on benchmarks, two ads or suppliers.", "Tests A/B, deux modèles d’IA sur des benchmarks, deux pubs ou fournisseurs.")],
     ["higgs", T("Rediscover the Higgs", "Redécouvrir le Higgs"), T("The same method on ATLAS open data. Hide the signal, set up, reveal.", "La même méthode sur les données ouvertes d’ATLAS. Cacher le signal, préparer, dévoiler.")],
@@ -71,7 +71,7 @@ export default function Home() {
         <div className="inner">
           <p className="eyebrow" style={{ color: "#a3a9b8" }}>{T("The statistics of the Large Hadron Collider, for your numbers", "Les statistiques du Grand collisionneur de hadrons, pour vos chiffres")}</p>
           <h1>{T("Real, or just luck?", "Vrai, ou coup de chance ?")}</h1>
-          <p className="lede">{T("Your sales jumped. Your views spiked. The new version scored higher. Before you celebrate — or panic — check whether chance alone could have done it, the way physicists checked the Higgs boson.", "Vos ventes ont bondi. Vos vues ont explosé. La nouvelle version a mieux scoré. Avant de fêter ça, ou de paniquer, vérifiez si le hasard seul aurait pu le faire, comme les physiciens l’ont vérifié pour le boson de Higgs.")}</p>
+          <p className="lede">{T("Your sales jumped. Your views spiked. The new version scored higher. Before you celebrate, or panic, check whether chance alone could have done it, the way physicists checked the Higgs boson.", "Vos ventes ont bondi. Vos vues ont explosé. La nouvelle version a mieux scoré. Avant de fêter ça, ou de paniquer, vérifiez si le hasard seul aurait pu le faire, comme les physiciens l’ont vérifié pour le boson de Higgs.")}</p>
           <div className="row">
             <a className="go accent" href="#spike"><i>→</i>{T("Check my numbers", "Vérifier mes chiffres")}</a>
             <a className="go" href="#higgs" style={{ color: "#f1f0ea" }}><i style={{ background: "#f1f0ea", color: "var(--deep)" }}>→</i>{T("Rediscover the Higgs", "Redécouvrir le Higgs")}</a>
@@ -97,7 +97,7 @@ export default function Home() {
             {result && v && (
               <>
                 <p style={{ margin: "10px 0 2px", fontWeight: 600 }}>{T(`${shortDate(t.rows[result.best.start][0])} looked like a breakthrough: ${(100 * (result.best.observed / result.best.expected - 1)).toFixed(0)}% above normal.`, `Le ${shortDate(t.rows[result.best.start][0])} ressemblait à une percée : ${(100 * (result.best.observed / result.best.expected - 1)).toFixed(0)} % au-dessus de la normale.`)}</p>
-                <p className="small muted" style={{ margin: 0 }}>{T("On its own:", "Isolément :")} {fmtZ(result.zLocal)}. {T(`Once you account for checking all ${y.length} days:`, `En tenant compte des ${y.length} jours examinés :`)} {result.zGlobal < 0.5 ? T("no better than chance", "pas mieux que le hasard") : fmtZ(result.zGlobal)} — {v.headline.toLowerCase()}</p>
+                <p className="small muted" style={{ margin: 0 }}>{T("On its own:", "Isolément :")} {fmtZ(result.zLocal)}. {T(`Once you account for checking all ${y.length} days:`, `En tenant compte des ${y.length} jours examinés :`)} {result.zGlobal < 0.5 ? T("no better than chance", "pas mieux que le hasard") : fmtZ(result.zGlobal)}. {v.headline}</p>
                 <SigmaDial zGlobal={result.zGlobal} zLocal={result.zLocal} compact />
               </>
             )}
@@ -168,7 +168,7 @@ export default function Home() {
             <h2>{T("How it works", "Comment ça marche")}</h2>
             <hr className="rule" />
             <p><b>{T("Learn what normal looks like", "Apprendre ce qui est normal")}</b>{T("Unblind fits your usual level, trend and weekly rhythm, without being fooled by outliers.", "Unblind ajuste votre niveau habituel, votre tendance et votre rythme de la semaine, sans se laisser tromper par les valeurs aberrantes.")}</p>
-            <p><b>{T("Search everywhere, honestly", "Chercher partout, honnêtement")}</b>{T("It tests every stretch of your data and keeps the most unusual one — then replays your data hundreds of times with pure chance to see how often chance does as well.", "Il teste chaque période de vos données et garde la plus inhabituelle, puis rejoue vos données des centaines de fois au pur hasard pour voir combien de fois le hasard fait aussi bien.")}</p>
+            <p><b>{T("Search everywhere, honestly", "Chercher partout, honnêtement")}</b>{T("It tests every stretch of your data and keeps the most unusual one, then replays your data hundreds of times with pure chance to see how often chance does as well.", "Il teste chaque période de vos données et garde la plus inhabituelle, puis rejoue vos données des centaines de fois au pur hasard pour voir combien de fois le hasard fait aussi bien.")}</p>
             <p><b>{T("Answer in plain words", "Répondre en mots simples")}</b>{T("“Most likely luck” or “Real”, with the odds, and how much more data would settle it.", "« Très probablement de la chance » ou « Réel », avec les probabilités, et combien de données en plus il faudrait pour trancher.")}</p>
             <a className="go" href="#method"><i>→</i>{T("Read the full method", "Lire la méthode complète")}</a>
           </div>

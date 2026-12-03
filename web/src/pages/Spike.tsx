@@ -89,7 +89,7 @@ export default function Spike({ expert }: { expert: boolean }) {
   return (
     <div className="wrap">
       <h1>{T("Is that spike real?", "Ce pic est-il réel ?")}</h1>
-      <p className="lede">{T("Paste daily sales, views, sign-ups, errors — any numbers over time. Unblind learns your normal rhythm, finds the most unusual stretch, and tells you whether it would happen by luck.", "Collez vos ventes, vues, inscriptions ou erreurs du quotidien : n’importe quels chiffres dans le temps. Unblind apprend votre rythme normal, trouve la période la plus inhabituelle et vous dit si le hasard suffit à l’expliquer.")}</p>
+      <p className="lede">{T("Paste daily sales, views, sign-ups, errors: any numbers over time. Unblind learns your normal rhythm, finds the most unusual stretch, and tells you whether it would happen by luck.", "Collez vos ventes, vues, inscriptions ou erreurs du quotidien : n’importe quels chiffres dans le temps. Unblind apprend votre rythme normal, trouve la période la plus inhabituelle et vous dit si le hasard suffit à l’expliquer.")}</p>
 
       <div className="cols" style={{ marginTop: 20 }}>
         <div className="stackv">
@@ -183,7 +183,7 @@ export default function Spike({ expert }: { expert: boolean }) {
             <section className="panel verdict hint">
               <span className="pill evidence">{T("Blind", "Aveugle")}</span>
               <p className="headline">{T(`The latest ${blindN} points are hidden.`, `Les ${blindN} derniers points sont masqués.`)}</p>
-              <p>{T("Set everything up on the visible data: rhythm, drops, uncertainty. When you are happy, lock the settings. Only then does Unblind look at the hidden points — once, with the settings you committed to.", "Réglez tout sur les données visibles : rythme, baisses, incertitude. Quand c’est bon, figez les réglages. Alors seulement Unblind regarde les points cachés, une seule fois, avec les réglages auxquels vous vous êtes engagé.")}</p>
+              <p>{T("Set everything up on the visible data: rhythm, drops, uncertainty. When you are happy, lock the settings. Only then does Unblind look at the hidden points, once, with the settings you committed to.", "Réglez tout sur les données visibles : rythme, baisses, incertitude. Quand c’est bon, figez les réglages. Alors seulement Unblind regarde les points cachés, une seule fois, avec les réglages auxquels vous vous êtes engagé.")}</p>
             </section>
           ) : res ? (
             <>
@@ -207,7 +207,7 @@ export default function Spike({ expert }: { expert: boolean }) {
               </VerdictPanel>
               <section className="panel">
                 <h3>{T("Why not just trust the bump?", "Pourquoi ne pas croire la bosse ?")}</h3>
-                <p className="small">{T(`We replayed your data ${res.toyMaxZ.length} times with no real effect, only normal randomness, and looked for the biggest bump each time — exactly as we did on yours.`, `Nous avons rejoué vos données ${res.toyMaxZ.length} fois sans aucun effet réel, avec le seul hasard normal, et cherché la plus grosse bosse à chaque fois, exactement comme sur les vôtres.`)}</p>
+                <p className="small">{T(`We replayed your data ${res.toyMaxZ.length} times with no real effect, only normal randomness, and looked for the biggest bump each time, exactly as we did on yours.`, `Nous avons rejoué vos données ${res.toyMaxZ.length} fois sans aucun effet réel, avec le seul hasard normal, et cherché la plus grosse bosse à chaque fois, exactement comme sur les vôtres.`)}</p>
                 <ToyHist toys={res.toyMaxZ} observed={res.zLocal} />
                 <p className="small muted">{Math.round(100 * res.toyMaxZ.filter((t) => t >= res.zLocal).length / Math.max(1, res.toyMaxZ.length))}{T("% of random histories had a bump at least as big as yours. Physicists call this the look-elsewhere effect.", " % des histoires aléatoires ont une bosse au moins aussi grande que la vôtre. Les physiciens appellent cela l’effet « regarder ailleurs ».")}</p>
               </section>

@@ -115,7 +115,7 @@ export default function Compare({ expert }: { expert: boolean }) {
               <input ref={file} type="file" accept=".csv,.tsv,.txt" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); e.target.value = ""; }} />
             </div>
             {msg && <p className="small" style={{ margin: 0 }}>{msg}</p>}
-            {paired && <p className="small muted" style={{ margin: 0 }}>{T("Paired data: the same items were scored by both, so Unblind only counts the items where they disagree (McNemar test) — much more precise than comparing two percentages.", "Données appariées : les mêmes éléments ont été notés par les deux, donc Unblind ne compte que ceux où ils divergent (test de McNemar). C’est bien plus précis que de comparer deux pourcentages.")}</p>}
+            {paired && <p className="small muted" style={{ margin: 0 }}>{T("Paired data: the same items were scored by both, so Unblind only counts the items where they disagree (McNemar test). This is much more precise than comparing two percentages.", "Données appariées : les mêmes éléments ont été notés par les deux, donc Unblind ne compte que ceux où ils divergent (test de McNemar). C’est bien plus précis que de comparer deux pourcentages.")}</p>}
             <p className="small muted" style={{ margin: 0 }}>{T("“Alone” is how a measure looks on its own. “Honest” accounts for all the measures you compared (Holm correction).", "« Seule » : la mesure prise isolément. « Honnête » : en tenant compte de toutes les mesures comparées (correction de Holm).")}</p>
           </section>
         </div>

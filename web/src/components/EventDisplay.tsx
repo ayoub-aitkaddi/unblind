@@ -4,7 +4,7 @@ import { rng } from "../stats/math";
 /**
  * A live, generated "event display": a collider detector seen end-on, with charged-particle
  * tracks curving in the magnetic field and energy deposits in the calorimeter. Each few seconds
- * a new collision is drawn; now and then one of them carries a pair of bright tracks — a candidate.
+ * a new collision is drawn; now and then one of them carries a pair of bright tracks: a candidate.
  * It is the brand's photograph: no stock image, every visitor sees different collisions.
  */
 export function EventDisplay() {

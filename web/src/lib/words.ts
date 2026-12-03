@@ -32,7 +32,7 @@ export function plainVerdict(zGlobal: number, pGlobal: number, zLocal: number, w
         level,
         headline: T("Real. Almost certainly not luck.", "Réel. Presque sûrement pas de la chance."),
         sentence: T(
-          `Pure chance would produce ${what} about ${chance} times — the standard physicists required to announce the Higgs boson.`,
+          `Pure chance would produce ${what} about ${chance} times. That is the standard physicists required to announce the Higgs boson.`,
           `Le hasard seul produirait ${what} environ ${chance} : c’est le niveau exigé par les physiciens pour annoncer le boson de Higgs.`,
         ),
         advice: T("You can act on it. Keep the note: it records exactly how this was checked.", "Vous pouvez agir. Gardez la note : elle dit exactement comment cela a été vérifié."),
@@ -63,7 +63,7 @@ export function plainVerdict(zGlobal: number, pGlobal: number, zLocal: number, w
         level,
         headline: T("Most likely luck.", "Très probablement de la chance."),
         sentence:
-          T(`Random ups and downs produce ${what} about ${chance} times — it is within normal noise.`, `Les hauts et les bas du hasard produisent ${what} environ ${chance} : c’est dans le bruit normal.`) +
+          T(`Random ups and downs produce ${what} about ${chance} times: it is within normal noise.`, `Les hauts et les bas du hasard produisent ${what} environ ${chance} : c’est dans le bruit normal.`) +
           (localWouldSay
             ? T(" On its own it looks unusual, but you checked many places, which makes such a bump expected.", " Isolément, cela paraît inhabituel ; mais vous avez regardé à beaucoup d’endroits, ce qui rend une telle bosse attendue.")
             : ""),

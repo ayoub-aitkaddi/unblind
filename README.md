@@ -1,4 +1,4 @@
-# Unblind — real or luck?
+# Unblind: real or luck?
 
 **Unblind tells anyone whether a spike, a change or a "winner" in their numbers is real or just chance, using the discovery statistics of particle physics.**
 

@@ -15,13 +15,13 @@ function MethodEn() {
 
       <h2>Local versus global: the look-elsewhere effect</h2>
       <p>If you test one pre-chosen day, a 3σ bump is rare. If you scan 120 days and every stretch of 1 to 14 days, some stretch will look like 3σ almost every time. The <b>local</b> significance describes the best stretch on its own; the <b>global</b> significance accounts for everywhere you looked. Unblind reports the global one as the verdict.</p>
-      <p>How it is computed: the background-only hypothesis is simulated hundreds to thousands of times (“random histories” or pseudo-experiments). On each, the whole analysis is redone — including re-fitting the normal level — and the largest bump is recorded. The global p-value is the fraction of histories whose largest bump beats yours. When yours is beyond every simulated history, Unblind extrapolates with an effective number of independent trials estimated from the same simulations, p<sub>global</sub> ≈ 1 − (1 − p<sub>local</sub>)<sup>N<sub>eff</sub></sup>.</p>
+      <p>How it is computed: the background-only hypothesis is simulated hundreds to thousands of times (“random histories” or pseudo-experiments). On each, the whole analysis is redone, including re-fitting the normal level, and the largest bump is recorded. The global p-value is the fraction of histories whose largest bump beats yours. When yours is beyond every simulated history, Unblind extrapolates with an effective number of independent trials estimated from the same simulations, p<sub>global</sub> ≈ 1 − (1 − p<sub>local</sub>)<sup>N<sub>eff</sub></sup>.</p>
 
       <h2>The test inside each window</h2>
       <p>For counts (orders, errors, collisions) Unblind uses the Poisson likelihood-ratio significance Z = √(2[n ln(n/b) + b − n]) for n observed over b expected. When the normal level itself is uncertain by σ<sub>b</sub>, it uses the profile-likelihood formula of Cowan et al., which can only lower the significance. For other numbers (revenue, sleep hours, pace), or for counts more variable than Poisson, it uses a Gaussian model whose noise level is measured robustly (median absolute deviation) from your data.</p>
 
       <h2>The normal level</h2>
-      <p>By default: a constant level, a linear trend if there are 20 points or more, and a weekly (or 24-hour) rhythm when the data look daily (or hourly), fitted by iteratively re-weighted least squares with Huber weights so that a bump does not pull the baseline up. You can instead provide your own expected values — a forecast, last year, or, in physics, a simulation.</p>
+      <p>By default: a constant level, a linear trend if there are 20 points or more, and a weekly (or 24-hour) rhythm when the data look daily (or hourly), fitted by iteratively re-weighted least squares with Huber weights so that a bump does not pull the baseline up. You can instead provide your own expected values: a forecast, last year, or, in physics, a simulation.</p>
 
       <h2>Blind mode</h2>
       <p>You choose the region you care about before seeing it. Unblind fits the normal level and measures the noise only on the visible data, then locks your settings with a fingerprint and a timestamp before revealing the hidden points. Because the region was fixed in advance, only windows inside it are tested: fewer places to look, fairer and stronger conclusions.</p>
@@ -37,7 +37,7 @@ function MethodEn() {
         <li>Day-to-day persistence (“momentum”) makes bumps more common. For continuous metrics Unblind measures it (lag-1 autocorrelation) and uses AR(1) noise in both the test and the random histories. For counts it assumes independence; over-dispersed counts are switched to the continuous model.</li>
         <li>The Before / after test treats measurements as independent.</li>
         <li>“How much more data” assumes the effect is as large as observed. Observed winners tend to be overestimates (the winner’s curse), so treat it as a lower bound.</li>
-        <li>The 5σ bar is a physics convention for extraordinary claims. For everyday decisions, 2σ or 3σ global is often enough — what matters is to use the global number.</li>
+        <li>The 5σ bar is a physics convention for extraordinary claims. For everyday decisions, 2σ or 3σ global is often enough: what matters is to use the global number.</li>
         <li>Statistics say whether something is unlikely under chance, not <i>why</i> it happened. A real bump can have a boring cause (a tracking bug, a holiday).</li>
         <li>“How many things did you check” only works if you answer honestly.</li>
         <li>Unblind is a decision aid, not medical, financial or legal advice.</li>

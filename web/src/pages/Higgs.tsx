@@ -39,7 +39,7 @@ export default function Higgs({ expert }: { expert: boolean }) {
   return (
     <div className="wrap">
       <h1>{T("Rediscover the Higgs boson", "Redécouvrez le boson de Higgs")}</h1>
-      <p className="lede">{T("The same method, on particle-physics data. These are simulated ATLAS collisions where a Higgs boson decays to two tau leptons — a hard channel, buried under far more common processes. Hide the region where the Higgs should be, set up your analysis, then lift the blind.", "La même méthode, sur des données de physique des particules : des collisions ATLAS simulées où un boson de Higgs se désintègre en deux leptons tau. Un canal difficile, noyé sous des processus bien plus fréquents. Cachez la zone où le Higgs devrait se trouver, préparez votre analyse, puis levez l’aveugle.")}</p>
+      <p className="lede">{T("The same method, on particle-physics data. These are simulated ATLAS collisions where a Higgs boson decays to two tau leptons: a hard channel, buried under far more common processes. Hide the region where the Higgs should be, set up your analysis, then lift the blind.", "La même méthode, sur des données de physique des particules : des collisions ATLAS simulées où un boson de Higgs se désintègre en deux leptons tau. Un canal difficile, noyé sous des processus bien plus fréquents. Cachez la zone où le Higgs devrait se trouver, préparez votre analyse, puis levez l’aveugle.")}</p>
       <div className="cols" style={{ marginTop: 20 }}>
         <div className="stackv">
           <section className="panel">
@@ -50,7 +50,7 @@ export default function Higgs({ expert }: { expert: boolean }) {
             <SeriesChart y={data} b={showSignal ? bkg.map((b, i) => b + lumi * S[i]) : bkg} labels={labels} win={unblinded ? win : null}
               winLevel={res ? (res.zGlobal >= 5 ? "discovery" : res.zGlobal >= 3 ? "evidence" : "hint") : undefined}
               blind={unblinded ? null : { start: blindLo, end: blindHi }} errorBars bars height={340} />
-            <p className="small muted" style={{ margin: "6px 0 0" }}>{T("Bins of 5 GeV. The big peak left of the hidden region is mostly Z bosons decaying to taus — a known background, already in the dashed line.", "Intervalles de 5 GeV. Le grand pic à gauche de la zone cachée vient surtout de bosons Z qui se désintègrent en taus : un bruit de fond connu, déjà inclus dans la ligne pointillée.")}{showSignal ? T(" Dashed line now shows background + expected Higgs signal.", " La ligne pointillée montre maintenant bruit de fond + signal de Higgs attendu.") : ""}</p>
+            <p className="small muted" style={{ margin: "6px 0 0" }}>{T("Bins of 5 GeV. The big peak left of the hidden region is mostly Z bosons decaying to taus: a known background, already in the dashed line.", "Intervalles de 5 GeV. Le grand pic à gauche de la zone cachée vient surtout de bosons Z qui se désintègrent en taus : un bruit de fond connu, déjà inclus dans la ligne pointillée.")}{showSignal ? T(" Dashed line now shows background + expected Higgs signal.", " La ligne pointillée montre maintenant bruit de fond + signal de Higgs attendu.") : ""}</p>
           </section>
           <section className="panel stackv">
             <h3 style={{ margin: 0 }}>{T("Your analysis", "Votre analyse")}</h3>
@@ -82,7 +82,7 @@ export default function Higgs({ expert }: { expert: boolean }) {
             <section className="panel verdict hint">
               <span className="pill evidence">{T("Blind", "Aveugle")}</span>
               <p className="headline">{T("The signal region is hidden.", "La zone du signal est cachée.")}</p>
-              <p>{T("Choose how much data to analyse and check what you expect to see. Then unblind — your settings lock, and the data speaks.", "Choisissez la quantité de données à analyser et regardez ce que vous devriez voir. Puis levez l’aveugle : vos réglages se verrouillent et les données parlent.")}</p>
+              <p>{T("Choose how much data to analyse and check what you expect to see. Then unblind: your settings lock, and the data speaks.", "Choisissez la quantité de données à analyser et regardez ce que vous devriez voir. Puis levez l’aveugle : vos réglages se verrouillent et les données parlent.")}</p>
             </section>
           ) : res ? (
             <>
@@ -101,7 +101,7 @@ export default function Higgs({ expert }: { expert: boolean }) {
           ) : <section className="panel"><p className="muted">{T("Calculating…", "Calcul en cours…")}</p></section>}
           <section className="panel small">
             <h3>{T("About the data", "À propos des données")}</h3>
-            <p>ATLAS Higgs Machine Learning Challenge 2014, CERN Open Data record 328 (doi:10.7483/OPENDATA.ATLAS.ZBP2.M5T8, CC0). {T("Simulated 8 TeV events weighted to the 2012 luminosity — not real collisions.", "Événements simulés à 8 TeV, pondérés à la luminosité de 2012 : pas de vraies collisions.")}</p>
+            <p>ATLAS Higgs Machine Learning Challenge 2014, CERN Open Data record 328 (doi:10.7483/OPENDATA.ATLAS.ZBP2.M5T8, CC0). {T("Simulated 8 TeV events weighted to the 2012 luminosity, not real collisions.", "Événements simulés à 8 TeV, pondérés à la luminosité de 2012 : pas de vraies collisions.")}</p>
             <p>{T("Selection: a gradient-boosted classifier (LightGBM) trained on the official training split", "Sélection : un classifieur à gradient boosting (LightGBM) entraîné sur la partie officielle d’entraînement")} <b>{T("without any mass variable", "sans aucune variable de masse")}</b>{T(", so it cannot carve an artificial bump; events above its 85th percentile, on the evaluation split. Mass: DER_mass_MMC.", ", pour qu’il ne puisse pas creuser une bosse artificielle ; événements au-dessus de son 85e centile, sur la partie d’évaluation. Masse : DER_mass_MMC.")}</p>
             <p className="muted">{T("ATLAS and CMS data are used under their open-data licence; Unblind is not affiliated with CERN or the ATLAS collaboration.", "Les données ATLAS sont utilisées selon leur licence de données ouvertes ; Unblind n’est lié ni au CERN ni à la collaboration ATLAS.")}</p>
           </section>
