@@ -1,6 +1,9 @@
 import { useRef, useState, type ReactNode } from "react";
 import { T } from "../lib/i18n";
 
+/** Files above this size are refused: a browser tab would freeze parsing them. */
+export const MAX_FILE_BYTES = 5_000_000;
+
 /** Paste box + file picker + drag-and-drop + example chips. Files are read locally and never uploaded. */
 export function DataInput(props: {
   text: string;
@@ -14,7 +17,15 @@ export function DataInput(props: {
 }) {
   const file = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  const read = (f: File) => f.text().then(props.onText);
+  const [err, setErr] = useState("");
+  const read = (f: File) => {
+    if (f.size > MAX_FILE_BYTES) {
+      setErr(T(`This file is ${(f.size / 1e6).toFixed(1)} MB; the limit is 5 MB. Keep the date and value columns only, or aggregate by day.`, `Ce fichier fait ${(f.size / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo ; la limite est de 5 Mo. Gardez seulement les colonnes date et valeur, ou regroupez par jour.`));
+      return;
+    }
+    setErr("");
+    f.text().then(props.onText).catch(() => setErr(T("This file could not be read as text.", "Ce fichier n’a pas pu être lu comme du texte.")));
+  };
   const sample = props.samples.find((s) => s.id === props.sampleId);
   return (
     <section
@@ -41,6 +52,7 @@ export function DataInput(props: {
         <span className="small muted">{T("or drop it here", "ou déposez-le ici")} · {props.hint}</span>
         <input ref={file} type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) read(f); e.target.value = ""; }} />
       </div>
+      {err && <p className="small" role="alert" style={{ margin: 0, color: "var(--red)" }}>{err}</p>}
       {props.children}
     </section>
   );

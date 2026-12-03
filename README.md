@@ -100,6 +100,14 @@ tools/              Higgs spectrum builder (Python), icon generator
 docs/               concept and research notes (French)
 ```
 
+## Security and privacy
+
+- Everything runs in the browser; no data is sent anywhere. Fonts are self-hosted, so a visit makes no request to any third party.
+- The production build ships a Content-Security-Policy that only allows resources from the site itself, and `no-referrer`.
+- Files above 5 MB are refused before parsing, so a huge file cannot freeze the tab. User text is only rendered through React (no raw HTML).
+- The offline service worker caches only successful same-origin responses and removes old caches.
+- CI runs lint, `npm audit` and the tests; GitHub Actions are pinned to commit SHAs with read-only permissions, and Dependabot proposes updates weekly.
+
 ## Design
 
 The visual identity, "Deep field", is built around the detector event display: the home page draws a new simulated collision every few seconds instead of using stock imagery. Newsreader (serif) for titles, Hanken Grotesk for text; deep-field navy, paper, vermilion for a signal that is real and gold for evidence. The Higgs lab runs in the night palette.
