@@ -5,6 +5,7 @@ IDEA    the detector event display as the brand image: every page starts from a 
 COLOUR  paper and ink for reading; deep-field navy for wonder; vermilion = a track that is real,
         gold = evidence, slate = noise
 TYPE    Newsreader (light editorial serif) for titles and figures, Hanken Grotesk for text
+        (both self-hosted: no request to any third party)
 LAYOUT  square corners, hairlines and thick rules, round arrow links, generous white space
 */
 :root {
@@ -23,8 +24,8 @@ LAYOUT  square corners, hairlines and thick rules, round arrow links, generous w
   --amber-soft: rgba(214, 160, 20, 0.16);
   --slate: #8b909a;
   --red: #b3261e;
-  --title: "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --title: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --r: 2px;
 }
@@ -140,7 +141,8 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 120px; resize:
 input[type="range"] { padding: 0; accent-color: var(--cobalt); border: 0; background: transparent; }
 input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; accent-color: var(--cobalt); }
 .check { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; min-height: 44px; }
-.seg { display: inline-flex; border: 1px solid var(--ink); padding: 0; gap: 0; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--ink); padding: 0; gap: 0; flex-wrap: nowrap; max-width: 100%; }
+.seg button { white-space: nowrap; padding: 0 12px; font-size: 14px; }
 .seg button { border: 0; min-height: 40px; background: transparent; font-weight: 500; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.on { background: var(--ink); color: var(--bg); font-weight: 600; }
@@ -187,7 +189,7 @@ td input { min-height: 38px; padding: 6px 8px; font-size: 15px; }
 .hero-deep h1 { font-size: clamp(52px, 9vw, 128px); line-height: 0.96; margin-bottom: 0.3em; }
 .hero-deep .lede { margin: 0 auto 28px; color: #c9cdd8; }
 .hero-deep .row { justify-content: center; gap: 28px; }
-.hero-deep .caption { position: absolute; z-index: 1; left: max(3vw, 16px); bottom: 18px; font-size: 12.5px; color: #8790a8; letter-spacing: 0.04em; text-align: left; }
+.hero-deep .caption { position: absolute; z-index: 1; left: max(3vw, 16px); bottom: 18px; font-size: 12.5px; color: #b4bcd0; letter-spacing: 0.04em; text-align: left; }
 .split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .split.flip > :first-child { order: 2; }
 @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } .split.flip > :first-child { order: 0; } }
@@ -226,12 +228,57 @@ td input { min-height: 38px; padding: 6px 8px; font-size: 15px; }
 .progress i { display: block; height: 100%; background: var(--cobalt); transition: width 0.2s; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 1040px) {
+  .top { padding-left: 14px; }
+  .nav { order: 3; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-top: 1px solid #263055; margin-left: -14px; width: calc(100% + 14px); }
+  .nav a { min-height: 46px; padding: 0 14px; flex: none; }
+  .top .check { margin-left: auto; }
+}
 @media (max-width: 760px) {
   table { font-size: 13px; }
-  .top { padding-left: 14px; }
   .brand .word small { display: none; }
-  .nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-top: 1px solid #263055; margin-left: -14px; width: calc(100% + 14px); }
+  .nav { order: 3; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-top: 1px solid #263055; margin-left: -14px; width: calc(100% + 14px); }
+  .hero-deep { padding-bottom: 40px; }
+  .hero-deep .caption { position: static; margin-top: 28px; text-align: center; }
   .nav a { min-height: 46px; padding: 0 12px; font-size: 14.5px; flex: none; }
   .top .check { border-left: 0; }
   button.lang { min-height: 54px; }
+}
+
+/* ---------- explanations ---------- */
+.why { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.why ol { list-style: none; counter-reset: why; margin: 0; padding: 0; display: grid; gap: 12px; }
+.why li { counter-increment: why; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; font-size: 14.5px; }
+.why li::before {
+  content: counter(why); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--ink); font: 500 14px var(--title);
+}
+.why li:last-child::before { background: var(--ink); color: var(--bg); }
+.why li b { font-weight: 600; }
+.why li span { color: var(--muted); }
+.sigma-help { margin-top: 10px; }
+.sigma-help summary { font: 600 14px var(--sans); color: var(--muted); min-height: 36px; }
+.sigma-table { font-size: 14px; }
+.sigma-table td { padding: 6px 8px 6px 0; }
+.sigma-table td:first-child { font: 400 19px var(--title); width: 44px; }
+
+/* ---------- from CERN to the tool ---------- */
+.cern { display: grid; gap: 0; }
+.cern-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); gap: 20px 28px; align-items: start;
+  padding: 26px 0; border-bottom: 1px solid var(--line);
+}
+.cern-row:first-child { border-top: 1px solid var(--line); }
+.cern-row .side { display: grid; gap: 6px; }
+.cern-row .tag { font: 600 11.5px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+.cern-row .lab-side .tag { color: var(--amber); }
+.cern-row .tool-side .tag { color: var(--cobalt); }
+.cern-row h3 { font-size: clamp(24px, 2.4vw, 30px); margin: 0; }
+.cern-row p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.cern-row .fig-n { font: 300 44px/1 var(--title); color: var(--amber); letter-spacing: -0.02em; }
+.cern-row .arrow { font: 300 40px/1 var(--title); color: var(--muted); align-self: center; justify-self: center; }
+.cern-row .go { margin-top: 4px; }
+@media (max-width: 760px) {
+  .cern-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cern-row .arrow { transform: rotate(90deg); justify-self: start; font-size: 32px; }
 }

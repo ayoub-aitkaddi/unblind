@@ -54,7 +54,7 @@ export default function Higgs({ expert }: { expert: boolean }) {
           </section>
           <section className="panel stackv">
             <h3 style={{ margin: 0 }}>{T("Your analysis", "Votre analyse")}</h3>
-            <label>{T("Amount of data:", "Quantité de données :")} <b className="num">{lumi === 1 ? T("as recorded in 2012 (≈20 fb⁻¹)", "celle enregistrée en 2012 (≈20 fb⁻¹)") : T(`${lumi}× the 2012 dataset`, `${lumi.toLocaleString("fr-FR")}× les données de 2012`)}</b>
+            <label>{T("Amount of data:", "Quantité de données :")} <b className="num">{lumi === 1 ? T("as recorded in 2012 (≈20 fb⁻¹, about 1.5 million billion collisions)", "celle enregistrée en 2012 (≈20 fb⁻¹, environ 1,5 million de milliards de collisions)") : T(`${lumi}× the 2012 dataset`, `${lumi.toLocaleString("fr-FR")}× les données de 2012`)}</b>
               <input type="range" min={1} max={10} step={0.5} value={lumi} onChange={(e) => setLumi(+e.target.value)} disabled={unblinded} />
             </label>
             {expert && (
@@ -87,8 +87,9 @@ export default function Higgs({ expert }: { expert: boolean }) {
           ) : res ? (
             <>
               <VerdictPanel zGlobal={res.zGlobal} pGlobal={res.pGlobal} zLocal={res.zLocal} expert={expert} busy={progress}
+                searched={T(`${res.windowsTested} mass windows were tested, across the whole 50–200 GeV range`, `${res.windowsTested} fenêtres de masse ont été testées, sur toute la plage 50–200 GeV`)}
                 what={T(`an excess like this one (${labels[res.best.start]}–${labels[res.best.end]} GeV)`, `un excès comme celui-ci (${labels[res.best.start]}–${labels[res.best.end]} GeV)`)}
-                details={[[T("Window", "Fenêtre"), `${edges[res.best.start]}–${edges[res.best.end + 1]} GeV`], [T("Observed / expected", "Observé / attendu"), `${Math.round(res.best.observed)} / ${Math.round(res.best.expected)}`], [T("Expected (Asimov, all bins)", "Attendu (Asimov, tous les intervalles)"), `${expected.toFixed(2)}σ`], [T("Windows tested", "Fenêtres testées"), String(res.windowsTested)], [T("Effective trials", "Essais effectifs"), res.trialsFactor.toFixed(1)]]}>
+                details={[[T("Window", "Fenêtre"), `${edges[res.best.start]}–${edges[res.best.end + 1]} GeV`], [T("Observed / expected", "Observé / attendu"), `${Math.round(res.best.observed)} / ${Math.round(res.best.expected)}`], [T("Expected in advance (Asimov method)", "Attendu à l’avance (méthode Asimov)"), `${expected.toFixed(2)}σ`], [T("Windows tested", "Fenêtres testées"), String(res.windowsTested)], [T("Equivalent independent searches", "Recherches indépendantes équivalentes"), res.trialsFactor.toFixed(1)]]}>
                 <p className="small muted" style={{ margin: "10px 0 0" }}>{T("For a 5σ discovery in this channel alone:", "Pour une découverte à 5σ dans ce seul canal :")} {multiplierPhrase(res.needFor5)}. {T("In 2012 ATLAS and CMS reached 5σ by combining several decay channels; this one alone was only seen with evidence-level significance later.", "En 2012, ATLAS et CMS ont atteint 5σ en combinant plusieurs canaux de désintégration ; celui-ci, seul, n’a atteint le niveau d’indication que plus tard.")}</p>
               </VerdictPanel>
               <section className="panel">

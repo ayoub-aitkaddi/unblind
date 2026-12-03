@@ -1,8 +1,9 @@
+import { MAX_FILE_BYTES } from "../components/DataInput";
 import { T } from "../lib/i18n";
 import { useMemo, useRef, useState } from "react";
 import { NoteBox, ShareCard, VerdictPanel } from "../components/Verdict";
 import { compareSamples, type CompareRow } from "../lib/samples";
-import { finalize, pairedTest, proportionTest } from "../stats/compare";
+import { finalize, pairedTest, proportionTest, type MetricResult } from "../stats/compare";
 import { parseNumber, parseTable } from "../lib/parse";
 import { useSize } from "../lib/useScan";
 import { multiplierPhrase } from "../lib/words";
@@ -22,10 +23,15 @@ export default function Compare({ expert }: { expert: boolean }) {
   };
 
   const res = useMemo(() => {
-    const valid = rows.filter((r) => r.nA > 0 && r.nB > 0 && r.xA >= 0 && r.xB >= 0 && r.xA <= r.nA && r.xB <= r.nB);
-    if (valid.length === 0) return null;
-    const raw = valid.map((r) => (paired?.[r.name] ? pairedTest(r.name, paired[r.name][0], paired[r.name][1]) : proportionTest(r)));
-    return finalize(raw, target);
+    const ok = (r: CompareRow) => r.nA > 0 && r.nB > 0 && r.xA >= 0 && r.xB >= 0 && r.xA <= r.nA && r.xB <= r.nB;
+    const rowIndex = rows.map((r, i) => (ok(r) ? i : -1)).filter((i) => i >= 0);
+    if (rowIndex.length === 0) return null;
+    const raw = rowIndex.map((i) => rows[i]).map((r) => (paired?.[r.name] ? pairedTest(r.name, paired[r.name][0], paired[r.name][1]) : proportionTest(r)));
+    // metricOf[i] = result for table row i (undefined for rows with invalid totals); robust to duplicate names
+    const metricOf: (MetricResult | undefined)[] = [];
+    const out = finalize(raw, target);
+    rowIndex.forEach((ri, k) => { metricOf[ri] = out.metrics[k]; });
+    return { ...out, metricOf };
   }, [rows, paired, target]);
 
   const update = (i: number, k: keyof CompareRow, v: string) => {
@@ -34,6 +40,7 @@ export default function Compare({ expert }: { expert: boolean }) {
   };
 
   const load = async (f: File) => {
+    if (f.size > MAX_FILE_BYTES) { setMsg(T("This file is larger than 5 MB. Summarise it first (one row per measure).", "Ce fichier dépasse 5 Mo. Résumez-le d’abord (une ligne par mesure).")); return; }
     const t = parseTable(await f.text());
     const H = t.headers.map((h) => h.toLowerCase().trim());
     const idx = (names: string[]) => H.findIndex((h) => names.includes(h));
@@ -85,7 +92,7 @@ export default function Compare({ expert }: { expert: boolean }) {
                 <thead><tr><th>{T("Measure", "Mesure")}</th><th className="r">{labels.a}<br /><span style={{ fontWeight: 400 }}>{T("yes / total", "oui / total")}</span></th><th className="r">{labels.b}<br /><span style={{ fontWeight: 400 }}>{T("yes / total", "oui / total")}</span></th><th className="r">{T("Change", "Écart")}</th><th className="r">{expert ? "Local" : T("Alone", "Seule")}</th><th className="r">{expert ? "Holm" : T("Honest", "Honnête")}</th></tr></thead>
                 <tbody>
                   {rows.map((r, i) => {
-                    const m = res?.metrics.find((x) => x.name === r.name);
+                    const m = res?.metricOf[i];
                     const honest = m ? Math.abs(m.zHolm) : 0;
                     return (
                       <tr key={i}>
@@ -117,11 +124,12 @@ export default function Compare({ expert }: { expert: boolean }) {
             <>
               <section className="panel row">
                 <span className="small muted">{T("Bar to clear:", "Barre à franchir :")}</span>
-                <div className="seg" role="group" aria-label="Required level">
-                  {[2, 3, 5].map((t) => <button key={t} className={target === t ? "on" : ""} onClick={() => setTarget(t)}>{t}σ{t === 2 ? T(" (common)", " (courant)") : t === 3 ? T(" (solid)", " (solide)") : T(" (physics)", " (physique)")}</button>)}
+                <div className="seg" role="group" aria-label={T("Required level", "Niveau exigé")}>
+                  {([[2, T("common", "courant")], [3, T("solid", "solide")], [5, T("physics", "physique")]] as const).map(([t, l]) => <button key={t} className={target === t ? "on" : ""} onClick={() => setTarget(t)}>{t}σ · {l}</button>)}
                 </div>
+                <p className="small muted" style={{ margin: 0, flexBasis: "100%" }}>{T("Risk of being fooled by chance: 2σ ≈ 1 in 44 · 3σ ≈ 1 in 740 · 5σ ≈ 1 in 3.5 million.", "Risque de se faire avoir par le hasard : 2σ ≈ 1 fois sur 44 · 3σ ≈ 1 sur 740 · 5σ ≈ 1 sur 3,5 millions.")}</p>
               </section>
-              <VerdictPanel zGlobal={res.zGlobal} pGlobal={res.pGlobal} zLocal={res.zBestLocal}
+              <VerdictPanel zGlobal={res.zGlobal} pGlobal={res.pGlobal} zLocal={res.zBestLocal} searched={T(`${res.looks} measures were compared; the strongest one is shown`, `${res.looks} mesures ont été comparées ; la plus forte est retenue`)}
                 what={T(`a gap as big as “${best.name}” (${bestChange >= 0 ? "+" : ""}${bestChange.toFixed(1)}%) on at least one of ${res.looks} measures`, `un écart aussi grand que « ${best.name} » (${bestChange >= 0 ? "+" : ""}${bestChange.toFixed(1)} %) sur au moins une de ${res.looks} mesures`)} expert={expert}
                 details={[[T("Measures compared", "Mesures comparées"), String(res.looks)], [T("Strongest", "La plus forte"), best.name], ["Test", best.paired ? T("McNemar (paired)", "McNemar (apparié)") : T("two-proportion z", "z à deux proportions")], [T("Global", "Globale"), T("Šidák over all measures", "Šidák sur toutes les mesures")]]}>
                 <p className="small muted" style={{ margin: "10px 0 0" }}>

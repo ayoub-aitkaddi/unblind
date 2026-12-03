@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { formatP } from "../stats/math";
-import { oneIn, plainVerdict, verdictName } from "../lib/words";
+import { formatP, zToP } from "../stats/math";
+import { fmtZ, oneIn, plainVerdict, verdictName } from "../lib/words";
 import { T, locale } from "../lib/i18n";
 import { SigmaDial } from "./Charts";
 
@@ -13,6 +13,8 @@ export function VerdictPanel(props: {
   details?: [string, string][];
   children?: ReactNode;
   busy?: number;
+  /** How many places were searched, in words ("180 stretches of days tested"). Drives the "why" explanation. */
+  searched?: string;
 }) {
   const v = plainVerdict(props.zGlobal, props.pGlobal, props.zLocal, props.what);
   return (
@@ -28,13 +30,23 @@ export function VerdictPanel(props: {
         {T("▼ where your result really stands", "▼ où se situe vraiment votre résultat")}{props.zLocal > props.zGlobal + 0.05 ? T(" · ○ how it looked before accounting for everywhere you looked", " · ○ ce qu’il semblait avant de compter tous les endroits regardés") : ""}
       </p>
       <p style={{ fontWeight: 600 }}>{v.advice}</p>
+      {props.searched && <WhySteps zLocal={props.zLocal} zGlobal={props.zGlobal} pGlobal={props.pGlobal} searched={props.searched} />}
+      <details className="sigma-help">
+        <summary>{T("What does σ (sigma) mean?", "Que veut dire σ (sigma) ?")}</summary>
+        <p className="small">{T("It is the physicists’ scale of surprise: how rare a result would be if only chance were at work. The higher, the rarer.", "C’est l’échelle de surprise des physiciens : à quel point un résultat serait rare si seul le hasard jouait. Plus c’est haut, plus c’est rare.")}</p>
+        <table className="sigma-table"><tbody>
+          <tr><td>2σ</td><td>{T("1 in 44", "1 fois sur 44")}</td><td className="muted">{T("happens all the time", "arrive tout le temps")}</td></tr>
+          <tr><td>3σ</td><td>{T("1 in 740", "1 fois sur 740")}</td><td className="muted">{T("“evidence” in physics", "« indication » en physique")}</td></tr>
+          <tr><td>5σ</td><td>{T("1 in 3.5 million", "1 fois sur 3,5 millions")}</td><td className="muted">{T("“discovery”: the Higgs bar", "« découverte » : la barre du Higgs")}</td></tr>
+        </tbody></table>
+      </details>
       {props.busy !== undefined && props.busy < 1 && (
         <div className="progress" aria-label={T("Running random histories", "Calcul des histoires aléatoires")}><i style={{ width: `${Math.round(props.busy * 100)}%` }} /></div>
       )}
       {props.expert && props.details && (
         <dl className="kv" style={{ marginTop: 12 }}>
-          <dt>{T("Local significance", "Significance locale")}</dt><dd>{props.zLocal.toFixed(2)}σ</dd>
-          <dt>{T("Global significance", "Significance globale")}</dt><dd>{props.zGlobal.toFixed(2)}σ</dd>
+          <dt>{T("Local significance (on its own)", "Significativité locale (prise isolément)")}</dt><dd>{props.zLocal.toFixed(2)}σ</dd>
+          <dt>{T("Global significance (honest)", "Significativité globale (honnête)")}</dt><dd>{props.zGlobal.toFixed(2)}σ</dd>
           <dt>{T("Global p-value", "p-value globale")}</dt><dd>{formatP(props.pGlobal)}</dd>
           {props.details.map(([k, val]) => (
             <FragmentKV key={k} k={k} v={val} />
@@ -43,6 +55,33 @@ export function VerdictPanel(props: {
       )}
       {props.children}
     </section>
+  );
+}
+
+/** The look-elsewhere effect told in three steps, with this result's own numbers. */
+function WhySteps({ zLocal, zGlobal, pGlobal, searched }: { zLocal: number; zGlobal: number; pGlobal: number; searched: string }) {
+  const corrected = zLocal > zGlobal + 0.05;
+  return (
+    <div className="why">
+      <p className="eyebrow" style={{ margin: "0 0 10px" }}>{T("Why this verdict", "Pourquoi ce verdict")}</p>
+      <ol>
+        <li>
+          <b>{T("On its own", "Pris isolément")}</b>
+          <span>{T(`The most striking result looks like ${fmtZ(zLocal)}: chance alone would do this ${oneIn(zToP(zLocal))}.`, `Le résultat le plus frappant vaut ${fmtZ(zLocal)} : le hasard seul ferait cela ${oneIn(zToP(zLocal))}.`)}</span>
+        </li>
+        <li>
+          <b>{T("But you looked in many places", "Mais vous avez regardé à beaucoup d’endroits")}</b>
+          <span>{T(`${searched}. Unblind replayed your data hundreds of times with pure chance and searched each replay the same way.`, `${searched}. Unblind a rejoué vos données des centaines de fois au pur hasard, en cherchant de la même façon dans chaque partie.`)}</span>
+        </li>
+        <li>
+          <b>{T("Honest answer", "Réponse honnête")}</b>
+          <span>{corrected
+            ? T(`Chance finds something this striking somewhere ${oneIn(pGlobal)}. That is ${fmtZ(zGlobal)}, not ${fmtZ(zLocal)}.`, `Le hasard trouve quelque part quelque chose d’aussi frappant ${oneIn(pGlobal)}. Cela fait ${fmtZ(zGlobal)}, pas ${fmtZ(zLocal)}.`)
+            : T(`Searching barely changes the odds here: ${fmtZ(zGlobal)}, chance ${oneIn(pGlobal)}.`, `Ici, chercher partout ne change presque rien : ${fmtZ(zGlobal)}, hasard ${oneIn(pGlobal)}.`)}</span>
+        </li>
+      </ol>
+      <p className="small muted" style={{ margin: "8px 0 0" }}>{T("This correction is the look-elsewhere effect. CERN physicists apply it to every new particle search.", "Cette correction, c’est l’effet « regarder ailleurs ». Les physiciens du CERN l’appliquent à chaque recherche de nouvelle particule.")}</p>
+    </div>
   );
 }
 
@@ -75,7 +114,8 @@ export function NoteBox({ lines }: { lines: string[] }) {
         }}
       >
         {copied ? T("Copied", "Copiée") : T("Copy note", "Copier la note")}
-      </button>
+      </button>{" "}
+      <a className="btn" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`} download="unblind-note.txt">{T("Download (.txt)", "Télécharger (.txt)")}</a>
     </details>
   );
 }
@@ -99,19 +139,19 @@ export function ShareCard({ question, zGlobal, pGlobal }: { question: string; zG
     for (const r of [180, 300, 420, 560]) { g.beginPath(); g.arc(1080, 0, r, 0, Math.PI * 2); g.stroke(); }
     g.fillStyle = "#ff6b4f"; g.fillRect(90, 90, 80, 6);
     g.fillStyle = ink;
-    g.font = "600 30px 'Hanken Grotesk', sans-serif";
+    g.font = "600 30px 'Hanken Grotesk Variable', sans-serif";
     g.fillText(T("Real or luck?", "Vrai ou coup de chance ?"), 90, 150);
     g.fillStyle = muted;
-    g.font = "400 46px 'Newsreader', serif";
+    g.font = "400 46px 'Newsreader Variable', serif";
     wrap(g, question || T("My numbers", "Mes chiffres"), 90, 230, 900, 58, 3);
     g.fillStyle = accent;
-    g.font = "300 300px 'Newsreader', serif";
+    g.font = "300 300px 'Newsreader Variable', serif";
     g.fillText(`${Math.max(0, zGlobal).toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}σ`, 80, 690);
     g.fillStyle = ink;
-    g.font = "400 76px 'Newsreader', serif";
+    g.font = "400 76px 'Newsreader Variable', serif";
     wrap(g, v.headline, 90, 820, 900, 82, 2);
     g.fillStyle = muted;
-    g.font = "400 38px 'Hanken Grotesk', sans-serif";
+    g.font = "400 38px 'Hanken Grotesk Variable', sans-serif";
     wrap(g, T(`Chance alone: ${oneIn(pGlobal)}.`, `Par le seul hasard : ${oneIn(pGlobal)}.`), 90, 1000, 900, 54, 2);
     // ruler
     const X = (z: number) => 90 + (Math.min(z, 6.5) / 6.5) * 900;
@@ -120,13 +160,13 @@ export function ShareCard({ question, zGlobal, pGlobal }: { question: string; zG
     g.fillStyle = accent;
     g.fillRect(X(zGlobal) - 4, 1090, 8, 66);
     g.fillStyle = muted;
-    g.font = "400 28px 'Hanken Grotesk', sans-serif";
+    g.font = "400 28px 'Hanken Grotesk Variable', sans-serif";
     [0, 3, 5].forEach((t) => g.fillText(`${t}σ`, X(t) - 14, 1190));
     g.fillStyle = ink;
-    g.font = "500 34px 'Newsreader', serif";
+    g.font = "500 34px 'Newsreader Variable', serif";
     g.fillText(T("Checked with Unblind", "Vérifié avec Unblind"), 90, 1280);
     g.fillStyle = muted;
-    g.font = "400 26px 'Hanken Grotesk', sans-serif";
+    g.font = "400 26px 'Hanken Grotesk Variable', sans-serif";
     g.fillText(T("particle-physics statistics for everyday numbers", "les statistiques du LHC pour vos chiffres"), 480, 1280);
     return c.toDataURL("image/png");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -140,7 +180,7 @@ export function ShareCard({ question, zGlobal, pGlobal }: { question: string; zG
     <details className="panel share">
       <summary>{T("Share card", "Carte à partager")}</summary>
       <p className="small muted">{T("Long-press or right-click the image to save it, then post it.", "Appui long ou clic droit sur l’image pour l’enregistrer, puis publiez-la.")}</p>
-      {url && <img src={url} alt={`${T("Verdict card", "Carte du verdict")} : ${v.headline}`} style={{ width: "100%", maxWidth: 360, borderRadius: 10, border: "1px solid var(--line)" }} />}
+      {url && <img src={url} alt={`${T("Verdict card", "Carte du verdict")} : ${v.headline}`} style={{ width: "100%", maxWidth: 360, border: "1px solid var(--line)" }} />}
       <div className="row" style={{ marginTop: 10 }}>
         <a className="btn" href={url} download="unblind-verdict.png">{T("Download image", "Télécharger l’image")}</a>
       </div>

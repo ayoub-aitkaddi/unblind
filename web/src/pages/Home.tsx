@@ -14,6 +14,41 @@ const doorIcons = {
   higgs: <svg viewBox="0 0 200 64"><rect x="96" y="2" width="30" height="60" fill="var(--amber-soft)" /><path d="M0,10 C40,22 70,36 90,40 C100,42 104,24 110,24 C116,24 118,44 130,46 C160,52 180,54 200,56" fill="none" stroke="var(--ink)" strokeWidth="1.6" /></svg>,
 };
 
+const cern = [
+  {
+    n: "5σ", href: "#spike",
+    labTitle: T("The discovery bar", "La barre de la découverte"),
+    lab: T("A new particle is announced only if chance alone would fake the signal less than once in 3.5 million.", "Une nouvelle particule n’est annoncée que si le hasard seul imiterait le signal moins d’une fois sur 3,5 millions."),
+    toolTitle: T("A verdict on the same scale", "Un verdict sur la même échelle"),
+    tool: T("Every result gets its odds in plain words and a place on the σ scale. You choose the bar: 2σ for everyday calls, 5σ for big decisions.", "Chaque résultat reçoit ses probabilités en mots simples et sa place sur l’échelle σ. Vous choisissez la barre : 2σ pour le quotidien, 5σ pour les grosses décisions."),
+    cta: T("Check a spike", "Vérifier un pic"),
+  },
+  {
+    n: T("5.9 → 5.1", "5,9 → 5,1"), href: "#compare",
+    labTitle: T("The look-elsewhere effect", "L’effet « regarder ailleurs »"),
+    lab: T("In 2012 ATLAS lowered its own Higgs signal from 5.9σ to 5.1σ, because it had searched a wide range of masses: the more places you look, the more chance finds something.", "En 2012, ATLAS a abaissé son propre signal du Higgs de 5,9σ à 5,1σ, car il avait cherché sur une large plage de masses : plus on regarde d’endroits, plus le hasard trouve quelque chose."),
+    toolTitle: T("An honest search", "Une recherche honnête"),
+    tool: T("Unblind tests every stretch of your data, then replays it hundreds of times with pure chance to correct for everywhere it looked. The same holds when you compare many measures.", "Unblind teste chaque période de vos données, puis les rejoue des centaines de fois au pur hasard pour corriger de tous les endroits regardés. Pareil quand vous comparez beaucoup de mesures."),
+    cta: T("Compare A and B", "Comparer A et B"),
+  },
+  {
+    n: T("Blind", "Aveugle"), href: "#spike",
+    labTitle: T("Blind analysis", "L’analyse en aveugle"),
+    lab: T("Physicists fix every choice with the signal region hidden, so they cannot steer the method towards the answer they hope for.", "Les physiciens fixent tous leurs choix avec la zone du signal cachée, pour ne pas orienter la méthode vers la réponse espérée."),
+    toolTitle: T("Blind mode", "Le mode aveugle"),
+    tool: T("Hide your latest points, lock your settings with a fingerprint and a timestamp, then reveal. No way to adjust after the fact.", "Masquez vos derniers points, figez vos réglages avec une empreinte et un horodatage, puis dévoilez. Impossible d’ajuster après coup."),
+    cta: T("Try blind mode", "Essayer le mode aveugle"),
+  },
+  {
+    n: "±", href: "#higgs",
+    labTitle: T("Doubt about the background", "Le doute sur le bruit de fond"),
+    lab: T("Discovery formulas include how well the background itself is known. An uncertain background can only weaken a claim.", "Les formules de découverte intègrent la précision avec laquelle le bruit de fond est connu. Un bruit de fond incertain ne peut qu’affaiblir une annonce."),
+    toolTitle: T("Your baseline’s doubt counts", "Le doute sur votre niveau normal compte"),
+    tool: T("Tell Unblind how sure you are of the normal level and the verdict becomes more cautious. In the Higgs lab, try it on real ATLAS open data.", "Dites à Unblind à quel point vous êtes sûr du niveau normal, et le verdict devient plus prudent. Dans le labo Higgs, essayez-le sur les vraies données ouvertes d’ATLAS."),
+    cta: T("Open the Higgs lab", "Ouvrir le labo Higgs"),
+  },
+];
+
 export default function Home() {
   const sample = seriesSamples[1];
   const t = useMemo(() => parseTable(sample.csv), [sample]);
@@ -90,15 +125,29 @@ export default function Home() {
 
       <section className="band deep">
         <div className="wrap">
-          <p className="eyebrow">{T("From the laboratory", "Venu du laboratoire")}</p>
-          <h2>{T("Why physicists don’t trust a bump", "Pourquoi les physiciens se méfient d’une bosse")}</h2>
-          <hr className="rule" style={{ borderTopColor: "#f1f0ea" }} />
-          <div className="facts">
-            <div className="fact"><b>5σ</b>{T("The bar for announcing a discovery at the Large Hadron Collider: about a 1 in 3.5 million chance that background alone fluctuates that much.", "La barre pour annoncer une découverte au Grand collisionneur de hadrons : environ 1 chance sur 3,5 millions que le bruit de fond seul fluctue autant.")}</div>
-            <div className="fact"><b>{T("5.9 → 5.1", "5,9 → 5,1")}</b>{T("ATLAS’s Higgs signal in July 2012, in σ, before and after correcting for having searched a wide mass range: the look-elsewhere effect.", "Le signal du Higgs chez ATLAS en juillet 2012, en σ, avant et après correction pour avoir cherché sur une large plage de masse : l’effet « regarder ailleurs ».")}</div>
-            <div className="fact"><b>{T("Blind", "Aveugle")}</b>{T("Analyses are designed with the interesting data hidden, so researchers can’t tune their method until they see what they hoped for.", "Les analyses sont conçues données intéressantes cachées, pour que personne ne puisse ajuster sa méthode jusqu’à voir ce qu’il espérait.")}</div>
+          <p className="eyebrow">{T("From the laboratory to your numbers", "Du laboratoire à vos chiffres")}</p>
+          <h2>{T("What CERN learned to avoid fooling itself, turned into a tool", "Ce que le CERN a appris pour ne pas se tromper, transformé en outil")}</h2>
+          <p className="lede" style={{ marginBottom: 30 }}>{T("Particle physicists search for tiny signals in enormous noise, and they have been fooled before. Each safeguard they built to discover the Higgs boson is built into Unblind.", "Les physiciens des particules cherchent des signaux minuscules dans un bruit énorme, et ils se sont déjà fait avoir. Chaque garde-fou construit pour découvrir le boson de Higgs est intégré à Unblind.")}</p>
+          <div className="cern">
+            {cern.map((c) => (
+              <div className="cern-row" key={c.n}>
+                <div className="side lab-side">
+                  <span className="tag">{T("At CERN", "Au CERN")}</span>
+                  <span className="fig-n">{c.n}</span>
+                  <h3>{c.labTitle}</h3>
+                  <p>{c.lab}</p>
+                </div>
+                <span className="arrow" aria-hidden="true">→</span>
+                <div className="side tool-side">
+                  <span className="tag">{T("In Unblind", "Dans Unblind")}</span>
+                  <h3>{c.toolTitle}</h3>
+                  <p>{c.tool}</p>
+                  <a className="go" href={c.href}><i>→</i>{c.cta}</a>
+                </div>
+              </div>
+            ))}
           </div>
-          <p className="small muted" style={{ marginTop: 28 }}>Sources{T(":", " :")} ATLAS, Phys. Lett. B 716 (2012) 1, arXiv:1207.7214 ; Gross & Vitells, EPJC 70 (2010) 525 ; Klein & Roodman, Ann. Rev. Nucl. Part. Sci. 55 (2005) 141.</p>
+          <p className="small muted" style={{ marginTop: 28 }}>Sources{T(":", " :")} ATLAS, Phys. Lett. B 716 (2012) 1, arXiv:1207.7214 ; Gross & Vitells, EPJC 70 (2010) 525 ; Cowan, Cranmer, Gross & Vitells, EPJC 71 (2011) 1554 ; Klein & Roodman, Ann. Rev. Nucl. Part. Sci. 55 (2005) 141.</p>
         </div>
       </section>
 

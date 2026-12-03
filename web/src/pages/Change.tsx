@@ -115,7 +115,7 @@ export default function Change({ expert }: { expert: boolean }) {
         <aside className="stackv" style={{ position: "sticky", top: 76 }}>
           {r ? (
             <>
-              <VerdictPanel zGlobal={zGlobal} pGlobal={pGlobal} zLocal={zLocal} what={T(`a change of ${change >= 0 ? "+" : ""}${change.toFixed(0)}%`, `une variation de ${change >= 0 ? "+" : ""}${change.toFixed(0)} %`)} expert={expert}
+              <VerdictPanel zGlobal={zGlobal} pGlobal={pGlobal} zLocal={zLocal} searched={looks > 1 ? T(`You said you checked ${looks} things before this one stood out`, `Vous avez indiqué avoir regardé ${looks} choses avant que celle-ci ressorte`) : T("You checked only this one thing", "Vous n’avez regardé que cette chose-là")} what={T(`a change of ${change >= 0 ? "+" : ""}${change.toFixed(0)}%`, `une variation de ${change >= 0 ? "+" : ""}${change.toFixed(0)} %`)} expert={expert}
                 details={[
                   [T("Before (mean)", "Avant (moyenne)"), r.meanA.toFixed(3)], [T("After (mean)", "Après (moyenne)"), r.meanB.toFixed(3)], [T("Change", "Variation"), `${change.toFixed(1)}%`],
                   ["Test", kind === "counts" ? T("exact binomial on counts", "binomial exact sur les totaux") : T("Welch, normal approx.", "Welch, approx. normale")], [T("Things checked", "Choses regardées"), String(looks)],

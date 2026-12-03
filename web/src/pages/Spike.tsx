@@ -126,6 +126,13 @@ export default function Spike({ expert }: { expert: boolean }) {
                 </label>
               </div>
             )}
+            {table.rows.length > 0 && (
+              <p className="small muted" style={{ margin: 0 }} aria-live="polite">
+                {T(`Read ${n} values from “${table.headers[valueCol] ?? "value"}”`, `${n} valeurs lues dans « ${table.headers[valueCol] ?? "valeur"} »`)}
+                {table.rows.length - n > 0 ? T(` · ${table.rows.length - n} lines skipped (not a number)`, ` · ${table.rows.length - n} lignes ignorées (pas un nombre)`) : ""}
+                {n > 0 && n < 20 ? T(" · fewer than 20 points: the answer will be rough", " · moins de 20 points : la réponse sera approximative") : ""}
+              </p>
+            )}
           </DataInput>
 
           <section className="panel stackv">
@@ -181,13 +188,14 @@ export default function Spike({ expert }: { expert: boolean }) {
           ) : res ? (
             <>
               <VerdictPanel zGlobal={res.zGlobal} pGlobal={res.pGlobal} zLocal={res.zLocal} what={what} expert={expert} busy={progress}
+                searched={T(`${res.windowsTested.toLocaleString("en-US")} stretches of your data were tested, from 1 point long to ${cfg?.maxWidth ?? maxW} points long`, `${res.windowsTested.toLocaleString("fr-FR")} périodes de vos données ont été testées, de 1 à ${cfg?.maxWidth ?? maxW} points de long`)}
                 details={[
                   [T("Stretch", "Période"), prettyRange(labels[win!.start], labels[win!.end])],
                   [T("Observed / expected", "Observé / attendu"), `${fmt(res.best.observed)} / ${fmt(res.best.expected)}`],
                   [T("Change", "Variation"), `${res.best.expected > 0 ? ((res.best.observed / res.best.expected - 1) * 100).toFixed(0) : "–"}%`],
                   [T("Noise model", "Modèle de bruit"), res.noise === "poisson" ? T("Poisson counts", "Comptages de Poisson") : `${T("Gaussian", "Gaussien")}, σ = ${fmt(res.sigma)}`],
-                  [T("Over-dispersion", "Surdispersion"), res.dispersion.toFixed(2)],
-                  [T("Momentum (lag-1 autocorrelation)", "Élan (autocorrélation lag 1)"), res.rho > 0 ? res.rho.toFixed(2) : T("none detected", "aucun détecté")],
+                  [T("Extra variability (over-dispersion)", "Variabilité en plus (surdispersion)"), res.dispersion.toFixed(2)],
+                  [T("Day-to-day inertia (lag-1 autocorrelation)", "Inertie d’un jour à l’autre (autocorrélation)"), res.rho > 0 ? res.rho.toFixed(2) : T("none detected", "aucun détecté")],
                   [T("Windows tested", "Fenêtres testées"), res.windowsTested.toLocaleString(locale)],
                   [T("Effective trials", "Essais effectifs"), res.trialsFactor.toFixed(0)],
                   [T("Global p from", "p globale issue de"), res.globalMethod === "toys" ? `${res.toyMaxZ.length} ${T("random histories", "histoires aléatoires")}` : T("trials-factor extrapolation", "extrapolation du facteur d’essais")],

@@ -179,11 +179,15 @@ export function ToyHist({ toys, observed }: { toys: number[]; observed: number }
   const iw = w - padL - padR, ih = h - padT - padB;
   const X = (z: number) => padL + (z / hi) * iw;
   return (
+    <>
     <div className="fig short" ref={ref}>
       <svg role="img" aria-label={T("Biggest bump in random histories", "Plus grosse bosse dans des histoires aléatoires")}>
         {counts.map((c, i) => (
           <rect key={i} x={padL + (i / nb) * iw + 0.5} width={iw / nb - 1} y={padT + ih - (c / cmax) * ih} height={(c / cmax) * ih}
             fill={(i + 0.5) / nb * hi >= observed ? "var(--amber)" : "var(--slate)"} opacity="0.75" />
+        ))}
+        {[3, 5].filter((t) => t <= hi).map((t) => (
+          <line key={"ref" + t} x1={X(t)} x2={X(t)} y1={padT} y2={padT + ih} stroke="var(--muted)" strokeDasharray="2 4" opacity="0.7" />
         ))}
         <line x1={X(observed)} x2={X(observed)} y1={padT - 4} y2={padT + ih} stroke="var(--ink)" strokeWidth="2" />
         <text x={Math.min(X(observed) + 6, w - 90)} y={padT + 10} className="lab" style={{ fill: "var(--ink)", fontWeight: 600 }}>{T("yours", "le vôtre")}</text>
@@ -192,6 +196,11 @@ export function ToyHist({ toys, observed }: { toys: number[]; observed: number }
         ))}
       </svg>
     </div>
+      <div className="legend" style={{ marginTop: 6 }}>
+        <span><i style={{ background: "var(--slate)" }} />{T("chance did less than you", "le hasard a fait moins que vous")}</span>
+        <span><i style={{ background: "var(--amber)" }} />{T("chance did as well or better", "le hasard a fait aussi bien ou mieux")}</span>
+      </div>
+    </>
   );
 }
 
